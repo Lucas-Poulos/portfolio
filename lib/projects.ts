@@ -1,12 +1,18 @@
 import { allProjects } from "@/content/projects";
+import { withImageOverrides } from "@/lib/projectImages";
 import type { Project } from "@/lib/types";
 
+/** All projects with any real images.json overrides applied. */
+function resolvedProjects(): Project[] {
+  return allProjects.map(withImageOverrides);
+}
+
 export function getAllProjects(): Project[] {
-  return allProjects;
+  return resolvedProjects();
 }
 
 export function getFeaturedProjects(): Project[] {
-  return allProjects.filter((p) => p.featured);
+  return resolvedProjects().filter((p) => p.featured);
 }
 
 export function getAllProjectSlugs(): string[] {
@@ -14,7 +20,8 @@ export function getAllProjectSlugs(): string[] {
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {
-  return allProjects.find((p) => p.slug === slug);
+  const project = allProjects.find((p) => p.slug === slug);
+  return project ? withImageOverrides(project) : undefined;
 }
 
 export function getAllTags(): string[] {

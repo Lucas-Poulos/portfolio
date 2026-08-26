@@ -1,0 +1,15 @@
+{
+  "hero": {
+    "file": "hero.jpg",
+    "kind": "test-setup",
+    "label": "Automated Hardware Test Rig — Bench Setup",
+    "caption": "[Add a one-sentence description]"
+  },
+  "gallery": [
+    { "file": "full-rig.jpg", "kind": "test-setup", "label": "Full rig, motor and fixture mounted", "caption": "[Add a one-sentence description]" },
+    { "file": "driver-board-render.jpg", "kind": "pcb-render", "label": "Driver / sensing board render", "caption": "[Add a one-sentence description]" },
+    { "file": "control-block-diagram.png", "kind": "block-diagram", "label": "Control and data-flow block diagram", "caption": "[Add a one-sentence description]" },
+    { "file": "current-sense-waveform.jpg", "kind": "oscilloscope", "label": "Current-sense waveform during ramp test", "caption": "[Add a one-sentence description]" },
+    { "file": "load-cell-closeup.jpg", "kind": "photo", "label": "Load-cell fixture close-up", "caption": "[Add a one-sentence description]" }
+  ]
+}

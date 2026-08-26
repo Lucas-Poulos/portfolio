@@ -95,35 +95,51 @@ The new project automatically gets its own page at `/projects/<your-slug>`
 (via `generateStaticParams`), shows up on `/projects`, in the capability
 matrix, and in the sitemap — no other code changes needed.
 
+5. Create `public/images/projects/<your-slug>/` and add an `images.json`
+   there to manage its photos without touching code — see "Replacing
+   placeholder images" below.
+
 ## Replacing placeholder images
 
 Every image slot (hero images, gallery items, the About photo) renders a
 clearly labeled dashed placeholder box until a real file is wired up — the
 site never ships a broken `<img>`.
 
-1. Drop the real image file in `public/images/projects/<slug>/` (create the
-   folder if the automated one from `create-next-app` isn't there — a few
-   are already pre-created for the six example projects).
-2. In `content/projects/<slug>.ts`, set the `src` field on the relevant
-   image object to the public path, e.g.:
+**You do not need to edit any code to add or manage project images.** Each
+project has a folder at `public/images/projects/<slug>/` containing an
+`images.json.example`. To use it:
 
-   ```ts
-   hero: {
-     kind: "pcb-render",
-     label: "CM4 Carrier Board — PCB Render",
-     src: "/images/projects/cm4-carrier-board/hero.jpg",
-     aspect: "16/9",
-   },
-   ```
+1. Rename `images.json.example` to `images.json`.
+2. Drop your image files into that same folder.
+3. Edit `images.json` — set each `"file"` to match a filename you dropped
+   in, and fill in `"caption"` with the description you want shown
+   **underneath** that image (this is also how you add more gallery images
+   than the placeholder set — the `gallery` array has no length limit).
+4. Re-run `npm run dev` / `npm run build`.
 
-3. Do the same for any entry in that project's `gallery` array.
+```json
+{
+  "hero": { "file": "hero.jpg", "caption": "Assembled board, top side." },
+  "gallery": [
+    { "file": "pcb-top.jpg", "kind": "pcb-render", "caption": "Top copper, before solder mask." },
+    { "file": "bench-test.jpg", "kind": "test-setup", "caption": "Bring-up on the bench." }
+  ]
+}
+```
+
+Full field reference (all fields except `file` are optional) is in
+`public/images/projects/README.md`.
+
+If you'd rather set a path directly in code instead (e.g. for a one-off
+image), you still can — set the `src` field on any image object in
+`content/projects/<slug>.ts`; see `content/projects/_template.ts` for the
+shape. `images.json`, when present, takes precedence for the hero image and
+fully replaces the gallery array.
 
 The About-page portrait placeholder lives directly in
 `app/about/page.tsx` and `components/home/AboutPreview.tsx` — replace the
 `<PlaceholderImage kind="photo" .../>` with a `next/image` `<Image>` once
 you have a photo in `public/images/`.
-
-See `public/images/projects/README.md` for the same instructions in place.
 
 ## Things to configure before you deploy
 
