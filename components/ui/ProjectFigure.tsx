@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ProjectImage } from "@/lib/types";
+import { publicPath } from "@/lib/basePath";
 import { PlaceholderImage } from "./PlaceholderImage";
 
 const ASPECT_CLASSES: Record<string, string> = {
@@ -48,7 +49,7 @@ export function ProjectFigure({
       className={`relative ${aspectClass} w-full overflow-hidden border border-border bg-surface ${className}`}
     >
       <Image
-        src={image.src}
+        src={publicPath(image.src)}
         alt={image.label}
         fill
         priority={priority}

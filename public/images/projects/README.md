@@ -13,7 +13,8 @@ no code editing required.**
    dropped in, and fill in the `"caption"` fields — that text is what shows
    up **underneath** each image on the project page.
 5. Save. Restart `npm run dev` (or just re-run `npm run build`) and the
-   images appear automatically.
+   images appear automatically. Keep `"file"` as a filename only — the site
+   prefixes `/portfolio` on a production build, and leaves it off in `npm run dev`.
 
 That's it — no imports, no paths to type into `.ts` files, no JSX.
 

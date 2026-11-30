@@ -1,13 +1,21 @@
 import type { NextConfig } from "next";
+import { basePath } from "./lib/basePath";
 
 const nextConfig: NextConfig = {
-  // Static export: produces a plain HTML/CSS/JS bundle in ./out that can be
-  // served from any static host (Cloudflare Pages, GitHub Pages, S3, etc.)
-  // with no Node.js server and no ongoing hosting cost.
+  // Static export: produces a plain HTML/CSS/JS bundle in ./out that GitHub
+  // Pages serves from the repository root. With a project site the public
+  // URL is https://<user>.github.io/<repo>/, so production builds set
+  // basePath and assetPrefix to /portfolio. `next dev` leaves both unset.
   output: "export",
 
-  // Emit `/projects/slug/index.html` instead of `/projects/slug.html`, which
-  // is the layout Cloudflare Pages (and most static hosts) expect.
+  ...(basePath
+    ? {
+        basePath,
+        assetPrefix: basePath,
+      }
+    : {}),
+
+  // Emit `/projects/slug/index.html` instead of `/projects/slug.html`.
   trailingSlash: true,
 
   // next/image's default optimizer requires a server. `unoptimized` keeps

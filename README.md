@@ -3,8 +3,8 @@
 A static, zero-hosting-cost engineering portfolio built with Next.js (App
 Router, static export), TypeScript, and Tailwind CSS. No backend, no
 database, no paid APIs, no auth, no CMS — everything is pre-rendered at
-build time into plain HTML/CSS/JS in `out/`, deployable for free on
-Cloudflare Pages.
+build time into plain HTML/CSS/JS in `out/`, deployed for free to
+GitHub Pages at https://lucas-poulos.github.io/portfolio/.
 
 ## Tech stack
 
@@ -149,7 +149,7 @@ without them, but you should fill them in:
 | What | Where |
 | --- | --- |
 | LinkedIn / resume URLs | `content/site.ts` → `site.links` (GitHub is https://github.com/Lucas-Poulos) |
-| Production URL (custom domain or `*.pages.dev`) | `content/site.ts` → `site.url` (used for the sitemap and OpenGraph URLs) |
+| Production URL | `content/site.ts` → `site.url` is `https://lucas-poulos.github.io/portfolio` (sitemap and OpenGraph). Change it only if the site moves |
 | Resume PDF | Add the file at `public/resume.pdf` (the Resume button already links to `/resume.pdf`) |
 | Experience dates | `content/experience.ts` — replace every `[Start Date]` / `[End Date]` |
 | Experience bullet points | `content/experience.ts` — the bullets are written as plausible, technical-ownership placeholders; swap in your real accomplishments |
@@ -158,69 +158,58 @@ without them, but you should fill them in:
 | Favicon | `app/icon.svg` is a minimal placeholder mark; `app/favicon.ico` is the default Next.js icon — replace either/both with your own mark |
 | Project photos and open TODOs | Case studies in `content/projects/` are written from the public repos linked on each page. Search those files for `TODO (Luca)` — measured results, a few photos, and a couple of role lines are still open. Candle Maker is the only project whose README contained images |
 
-## Deploying to Cloudflare Pages (via GitHub)
+## Deploying to GitHub Pages
 
-This produces a fully static site with **no server, no database, and no
-ongoing hosting cost** beyond an optional custom domain you buy separately.
+The site is a GitHub Pages **project site** for the `portfolio` repo:
+https://lucas-poulos.github.io/portfolio/
 
-### 1. Push this repo to GitHub
+`.github/workflows/deploy.yml` runs on every push to `main`. It uses Node 20,
+`npm ci && npm run build` with `NEXT_PUBLIC_BASE_PATH=/portfolio`, and
+publishes `out/` with `actions/configure-pages`, `actions/upload-pages-artifact`,
+and `actions/deploy-pages`.
 
-```bash
-git remote add origin git@github.com:<your-username>/<repo-name>.git
-git branch -M main
-git push -u origin main
-```
+### One-time setup
 
-(A local git repo has already been initialized and committed for you — see
-the note in the project handoff. You just need to add a remote and push.)
+The workflow asks `actions/configure-pages` to enable Pages (`enablement: true`).
+GitHub does not let the default `GITHUB_TOKEN` create a Pages site, so that
+step fails until Pages is turned on by hand:
 
-### 2. Connect the repo in Cloudflare Pages
+1. Open the repository on GitHub → **Settings** → **Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Re-run the failed workflow (Actions tab), or push any commit to `main`.
 
-1. Go to the [Cloudflare dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
-2. Authorize Cloudflare's GitHub app and select this repository.
-3. Configure the build:
+After that, every push to `main` deploys on its own. `enablement: true` becomes
+a no-op once the site exists.
 
-   | Setting | Value |
-   | --- | --- |
-   | Framework preset | `Next.js (Static HTML Export)` (or "None") |
-   | Build command | `npm run build` |
-   | Build output directory | `out` |
-   | Root directory | `/` (or the repo subfolder this project lives in) |
+### Local dev vs the published subpath
 
-4. Under **Environment variables**, add:
+`lib/basePath.ts` is what `next.config.ts` reads.
 
-   | Variable | Value |
-   | --- | --- |
-   | `NODE_VERSION` | `20` |
+| Command | `basePath` / `assetPrefix` | Where the site lives |
+| --- | --- | --- |
+| `npm run dev` | unset | `http://localhost:3000/` |
+| `npm run build` | `/portfolio` | paths inside `out/` match the Pages URL |
 
-5. Click **Save and Deploy**. Cloudflare builds the site and gives you a
-   `https://<project-name>.pages.dev` URL immediately — this is your free
-   production URL.
+`next/link` picks up `basePath` on its own. Public files do not: `ProjectFigure`
+prefixes image `src` values (including paths produced by the `images.json`
+workflow), and the Resume link is prefixed in `content/site.ts`. Leave image
+paths in content as `/images/...`.
 
-### 3. Every future push auto-deploys
-
-Once connected, every push to `main` triggers a new Cloudflare Pages build
-and deploy automatically (and pushes to other branches get their own
-preview URLs). There is nothing else to run — no server to keep alive, no
-database to provision.
-
-### 4. (Optional) Custom domain
-
-In the Pages project → **Custom domains**, add a domain you own and follow
-Cloudflare's DNS instructions. This is the **only** cost this project ever
-introduces, and it's entirely optional — the `*.pages.dev` URL works fine
-on its own.
+To preview the export the way Pages will serve it, build, then serve `out/`
+under a `/portfolio` prefix. To build a copy that is served from `/` instead,
+run `NEXT_PUBLIC_BASE_PATH= npm run build`.
 
 ### Notes on the static export
 
 - `next.config.ts` sets `output: "export"` and `trailingSlash: true`, so
   `next build` emits a plain static site into `out/` — every route is a
-  real `index.html` file, which is what Cloudflare Pages (and any static
-  host) expects.
+  real `index.html` file.
+- `public/.nojekyll` is copied into `out/`. The upload step sets
+  `include-hidden-files: true` so that dotfile is in the Pages artifact and
+  GitHub does not hide `_next`.
 - `images.unoptimized = true` is set because Next's on-demand image
   optimizer needs a server; this keeps the `next/image` API working (fill,
   sizes, priority) while emitting plain `<img>` tags at build time.
 - `app/sitemap.ts` and `app/robots.ts` are generated as static
-  `sitemap.xml` / `robots.txt` files at build time — update `site.url` in
-  `content/site.ts` once you know your final URL so they (and OpenGraph
-  tags) point to the right place.
+  `sitemap.xml` / `robots.txt` files. Their absolute URLs come from
+  `site.url` in `content/site.ts`.
