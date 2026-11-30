@@ -1,0 +1,29 @@
+{
+  "hero": {
+    "file": "hero.jpg",
+    "kind": "pcb-render",
+    "label": "Red light panel — board",
+    "caption": "TODO (Luca): a render or a photo."
+  },
+  "gallery": [
+    {
+      "file": "power-path.png",
+      "kind": "block-diagram",
+      "label": "Power path",
+      "caption": "TODO (Luca): the block diagram in the repo is still a text placeholder.",
+      "aspect": "16/9"
+    },
+    {
+      "file": "led-array.png",
+      "kind": "schematic",
+      "label": "LED array",
+      "caption": "TODO (Luca): export sheet 5."
+    },
+    {
+      "file": "board.jpg",
+      "kind": "pcb-render",
+      "label": "Board outline",
+      "caption": "TODO (Luca): the board file is imported and not routed."
+    }
+  ]
+}

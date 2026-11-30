@@ -1,0 +1,22 @@
+{
+  "hero": {
+    "file": "hero.jpg",
+    "kind": "block-diagram",
+    "label": "Sageware firmware",
+    "caption": "TODO (Luca): a photo of the machine or the board."
+  },
+  "gallery": [
+    {
+      "file": "machine.jpg",
+      "kind": "photo",
+      "label": "Machine",
+      "caption": "TODO (Luca): a photo of Sageware."
+    },
+    {
+      "file": "motor-wiring.png",
+      "kind": "schematic",
+      "label": "Motor wiring",
+      "caption": "TODO (Luca): the step and direction pins are in the overlay. The drivers are not drawn."
+    }
+  ]
+}

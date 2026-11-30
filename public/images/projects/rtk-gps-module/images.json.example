@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "file": "hero.jpg",
+    "kind": "pcb-render",
+    "label": "RTK GPS module — board",
+    "caption": "TODO (Luca): export a render."
+  },
+  "gallery": [
+    {
+      "file": "outline.jpg",
+      "kind": "pcb-render",
+      "label": "Module outline",
+      "caption": "TODO (Luca): a board render.",
+      "aspect": "1/1"
+    },
+    {
+      "file": "rf-chain.png",
+      "kind": "schematic",
+      "label": "RF chain",
+      "caption": "TODO (Luca): export the RF sheet."
+    },
+    {
+      "file": "antenna-path.png",
+      "kind": "block-diagram",
+      "label": "Antenna path",
+      "caption": "TODO (Luca): a dimensioned drawing of the 0.38 mm coplanar waveguide.",
+      "aspect": "16/9"
+    }
+  ]
+}

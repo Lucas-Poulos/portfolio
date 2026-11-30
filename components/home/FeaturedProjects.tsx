@@ -17,7 +17,7 @@ export function FeaturedProjects() {
             index="01"
             eyebrow="Selected Work"
             title="Featured Projects"
-            description="Hardware projects spanning embedded systems, RF, power electronics, and high-speed digital design."
+            description="Hardware projects spanning power electronics, RF, GNSS, and embedded systems."
           />
           <Link
             href="/projects"

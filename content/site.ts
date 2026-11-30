@@ -1,3 +1,5 @@
+import { publicPath } from "@/lib/basePath";
+
 /**
  * Site-wide constants: identity, nav, and external link placeholders.
  *
@@ -8,10 +10,9 @@
 export const site = {
   name: "Luca Poulos",
   role: "Electrical Engineer",
-  // TODO: replace with your production URL (custom domain or the
-  // *.pages.dev URL Cloudflare gives you) — used for metadataBase,
-  // OpenGraph/canonical URLs, and the generated sitemap.
-  url: "https://luca-poulos.pages.dev",
+  // Production URL. Used for metadataBase, OpenGraph/canonical URLs,
+  // and the generated sitemap. The path matches next.config basePath.
+  url: "https://lucas-poulos.github.io/portfolio",
   tagline:
     "Electrical Engineer focused on embedded systems, PCB design, RF, and power electronics.",
   description:
@@ -19,11 +20,12 @@ export const site = {
   location: "Boston, MA",
   email: "poulos.l@northeastern.edu",
 
-  // TODO: replace with your real profile / resume URLs.
+  // TODO (Luca): replace the LinkedIn URL and add public/resume.pdf.
   links: {
-    github: "https://github.com/REPLACE_ME",
+    github: "https://github.com/Lucas-Poulos",
     linkedin: "https://www.linkedin.com/in/REPLACE_ME",
-    resume: "/resume.pdf",
+    // publicPath adds /portfolio on production builds and leaves / in dev.
+    resume: publicPath("/resume.pdf"),
   },
 } as const;
 

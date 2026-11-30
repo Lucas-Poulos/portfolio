@@ -1,0 +1,35 @@
+{
+  "hero": {
+    "file": "hero.png",
+    "kind": "block-diagram",
+    "label": "UWB rescue locator — wristband and bay station",
+    "caption": "TODO (Luca): a photo or render of either board."
+  },
+  "gallery": [
+    {
+      "file": "system.png",
+      "kind": "block-diagram",
+      "label": "System diagram",
+      "caption": "TODO (Luca): redraw the README diagram as an image.",
+      "aspect": "16/9"
+    },
+    {
+      "file": "wristband-radio.png",
+      "kind": "schematic",
+      "label": "Wristband radio sheet",
+      "caption": "TODO (Luca): export the DWM3001C sheet."
+    },
+    {
+      "file": "wristband-pcb.jpg",
+      "kind": "pcb-render",
+      "label": "Wristband PCB",
+      "caption": "TODO (Luca): the wristband board has no exported render."
+    },
+    {
+      "file": "frame.png",
+      "kind": "cad-render",
+      "label": "Antenna frame",
+      "caption": "TODO (Luca): the antenna frame is described and not drawn."
+    }
+  ]
+}

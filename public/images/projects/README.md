@@ -6,14 +6,15 @@ no code editing required.**
 
 ## Quick start
 
-1. Open the project's folder, e.g. `public/images/projects/cm4-carrier-board/`.
+1. Open the project's folder, e.g. `public/images/projects/dshot-esc-100a/`.
 2. Rename `images.json.example` to `images.json`.
 3. Drop your image files into that same folder.
 4. In `images.json`, make sure each `"file"` matches a filename you actually
    dropped in, and fill in the `"caption"` fields — that text is what shows
    up **underneath** each image on the project page.
 5. Save. Restart `npm run dev` (or just re-run `npm run build`) and the
-   images appear automatically.
+   images appear automatically. Keep `"file"` as a filename only — the site
+   prefixes `/portfolio` on a production build, and leaves it off in `npm run dev`.
 
 That's it — no imports, no paths to type into `.ts` files, no JSX.
 
