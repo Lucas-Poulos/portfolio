@@ -83,6 +83,24 @@ export default async function ProjectPage({
               <span className="text-foreground">Role — </span>
               {project.role}
             </p>
+            {project.links && project.links.length > 0 && (
+              <p className="mt-3 text-sm text-muted">
+                <span className="text-foreground">Source — </span>
+                {project.links.map((link, i) => (
+                  <span key={link.href}>
+                    {i > 0 && <span> · </span>}
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="link-underline"
+                    >
+                      {link.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
           </FadeIn>
         </Container>
       </div>

@@ -63,7 +63,7 @@ export interface ProjectImage {
   /** Optional longer caption shown beneath the image on the project page. */
   caption?: string;
   /**
-   * Path to a real image under /public, e.g. "/images/projects/cm4-carrier-board/hero.jpg".
+   * Path to a real image under /public, e.g. "/images/projects/dshot-esc-100a/hero.jpg".
    * Leave undefined to render a labeled placeholder instead.
    */
   src?: string;
@@ -74,6 +74,12 @@ export interface ProjectImage {
 export interface SpecItem {
   label: string;
   value: string;
+}
+
+/** External source for a project, rendered on the case-study page. */
+export interface ProjectLink {
+  label: string;
+  href: string;
 }
 
 export interface ProjectContent {
@@ -105,6 +111,8 @@ export interface Project {
   content: ProjectContent;
   specs: SpecItem[];
   gallery: ProjectImage[];
+  /** Public source repositories. Shown under the role line on the case-study page. */
+  links?: ProjectLink[];
 }
 
 export interface ExperienceEntry {

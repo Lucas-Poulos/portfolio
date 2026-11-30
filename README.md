@@ -45,7 +45,7 @@ content/
   projects/
     index.ts                    Aggregates every project — import new ones here
     _template.ts                 Copy this to add a project
-    cm4-carrier-board.ts, …      One file per project
+    dshot-esc-100a.ts, …         One file per project
 
 lib/
   types.ts                     Project / ExperienceEntry / image types
@@ -148,7 +148,7 @@ without them, but you should fill them in:
 
 | What | Where |
 | --- | --- |
-| GitHub / LinkedIn / resume URLs | `content/site.ts` → `site.links` |
+| LinkedIn / resume URLs | `content/site.ts` → `site.links` (GitHub is https://github.com/Lucas-Poulos) |
 | Production URL (custom domain or `*.pages.dev`) | `content/site.ts` → `site.url` (used for the sitemap and OpenGraph URLs) |
 | Resume PDF | Add the file at `public/resume.pdf` (the Resume button already links to `/resume.pdf`) |
 | Experience dates | `content/experience.ts` — replace every `[Start Date]` / `[End Date]` |
@@ -156,7 +156,7 @@ without them, but you should fill them in:
 | Education graduation year | `app/about/page.tsx` — replace `[Expected graduation year]` |
 | Portrait photo | `public/images/` + swap the two `PlaceholderImage kind="photo"` instances (see above) |
 | Favicon | `app/icon.svg` is a minimal placeholder mark; `app/favicon.ico` is the default Next.js icon — replace either/both with your own mark |
-| Project content & images | Everything in `content/projects/*.ts` is realistic placeholder text describing plausible engineering work for each named project — replace with your actual project details, photos, schematics, and measurements |
+| Project photos and open TODOs | Case studies in `content/projects/` are written from the public repos linked on each page. Search those files for `TODO (Luca)` — measured results, a few photos, and a couple of role lines are still open. Candle Maker is the only project whose README contained images |
 
 ## Deploying to Cloudflare Pages (via GitHub)
 

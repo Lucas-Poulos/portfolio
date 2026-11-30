@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "file": "hero.png",
+    "kind": "pcb-render",
+    "label": "Candle Maker S25 Rev 1.0.0",
+    "caption": "Altium 3D view attached to the repository README.",
+    "aspect": "1/1"
+  },
+  "gallery": [
+    {
+      "file": "power-3d.png",
+      "kind": "pcb-render",
+      "label": "Power stage, 3D",
+      "caption": "The two Vishay bucks, from the README.",
+      "aspect": "1/1"
+    },
+    {
+      "file": "power-copper.png",
+      "kind": "pcb-render",
+      "label": "Power-stage copper",
+      "caption": "Copper around the bucks, from the README.",
+      "aspect": "1/1"
+    },
+    {
+      "file": "power-schematic.png",
+      "kind": "schematic",
+      "label": "12 V buck schematic",
+      "caption": "SIC438BED-T1-GE3 from 24 V to the +12 V rail, from the README.",
+      "aspect": "16/9"
+    }
+  ]
+}

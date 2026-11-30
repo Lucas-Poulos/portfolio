@@ -4,7 +4,7 @@ import type { Project } from "@/lib/types";
  * TEMPLATE — copy this file to add a new project.
  *
  * 1. Rename the file and the exported constant to match your project's slug.
- * 2. Fill in every field below (delete this comment block when done).
+ * 2. Fill in every field below, including `links` (delete this comment block when done).
  * 3. Import the new project and add it to the array in `content/projects/index.ts`.
  * 4. Drop real images in `public/images/projects/<slug>/` and point `src`
  *    fields at them, e.g. "/images/projects/<slug>/hero.jpg". Leave `src`
@@ -46,4 +46,5 @@ export const templateProject: Project = {
   },
   specs: [{ label: "Spec label", value: "Spec value" }],
   gallery: [{ kind: "pcb-render", label: "Image label", aspect: "4/3" }],
+  links: [{ label: "github.com/you/project", href: "https://github.com/you/project" }],
 };

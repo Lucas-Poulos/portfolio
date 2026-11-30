@@ -1,0 +1,29 @@
+{
+  "hero": {
+    "file": "hero.jpg",
+    "kind": "pcb-render",
+    "label": "DShot ESC 100A — board floorplan",
+    "caption": "TODO (Luca): export a render. The repository has a KiCad board and no image files."
+  },
+  "gallery": [
+    {
+      "file": "floorplan.jpg",
+      "kind": "pcb-render",
+      "label": "Top-side floorplan",
+      "caption": "TODO (Luca): render the top copper."
+    },
+    {
+      "file": "stackup.png",
+      "kind": "block-diagram",
+      "label": "Stackup",
+      "caption": "TODO (Luca): a stackup drawing.",
+      "aspect": "16/9"
+    },
+    {
+      "file": "power-stage.png",
+      "kind": "schematic",
+      "label": "Power stage",
+      "caption": "TODO (Luca): export a sheet."
+    }
+  ]
+}

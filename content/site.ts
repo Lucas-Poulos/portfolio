@@ -19,9 +19,9 @@ export const site = {
   location: "Boston, MA",
   email: "poulos.l@northeastern.edu",
 
-  // TODO: replace with your real profile / resume URLs.
+  // TODO (Luca): replace the LinkedIn URL and add public/resume.pdf.
   links: {
-    github: "https://github.com/REPLACE_ME",
+    github: "https://github.com/Lucas-Poulos",
     linkedin: "https://www.linkedin.com/in/REPLACE_ME",
     resume: "/resume.pdf",
   },

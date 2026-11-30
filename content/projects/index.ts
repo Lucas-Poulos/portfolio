@@ -1,10 +1,10 @@
 import type { Project } from "@/lib/types";
-import { cm4CarrierBoard } from "./cm4-carrier-board";
-import { loraRfBoard } from "./lora-rf-board";
-import { automatedHardwareTestRig } from "./automated-hardware-test-rig";
-import { wirelessMouse } from "./wireless-mouse";
-import { ledLightingSystem } from "./led-lighting-system";
-import { affectrumVaultPillDispenser } from "./affectrum-vault-pill-dispenser";
+import { uwbRescueLocator } from "./uwb-rescue-locator";
+import { rtkGpsModule } from "./rtk-gps-module";
+import { dshotEsc100a } from "./dshot-esc-100a";
+import { redLightPanel } from "./red-light-panel";
+import { sageware } from "./sageware";
+import { candleMakerPcb } from "./candle-maker-pcb";
 
 /**
  * All projects, newest first. To add a new project:
@@ -12,12 +12,14 @@ import { affectrumVaultPillDispenser } from "./affectrum-vault-pill-dispenser";
  *   2. Fill in the fields.
  *   3. Import it here and add it to this array.
  * No component changes are required.
+ *
+ * Order is by latest commit on the public source repo.
  */
 export const allProjects: Project[] = [
-  cm4CarrierBoard,
-  loraRfBoard,
-  automatedHardwareTestRig,
-  wirelessMouse,
-  ledLightingSystem,
-  affectrumVaultPillDispenser,
+  uwbRescueLocator,
+  rtkGpsModule,
+  dshotEsc100a,
+  redLightPanel,
+  sageware,
+  candleMakerPcb,
 ];
