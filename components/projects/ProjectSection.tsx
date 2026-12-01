@@ -24,10 +24,19 @@ export function ProjectSection({
           </div>
           <div className="max-w-3xl">
             {paragraphs && (
-              <div className="space-y-4 text-base leading-relaxed text-foreground/80">
-                {paragraphs.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
+              <div className="space-y-4 text-base leading-relaxed text-foreground/85">
+                {paragraphs.map((p, i) =>
+                  p.includes("TODO (Luca)") ? (
+                    <p
+                      key={i}
+                      className="border-l-2 border-accent bg-surface px-4 py-3 text-sm leading-relaxed text-foreground"
+                    >
+                      {p}
+                    </p>
+                  ) : (
+                    <p key={i}>{p}</p>
+                  )
+                )}
               </div>
             )}
             {children}

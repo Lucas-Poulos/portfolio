@@ -13,6 +13,7 @@ export const rtkGpsModule: Project = {
   slug: "rtk-gps-module",
   description:
     "A castellated dual-band L1+L5 RTK GNSS module around a Quectel LC29H (DA), with a discrete 50 Ω antenna path and USB-C.",
+  goal: "A solder-down LC29H (DA) rover: L1 and L5 through a discrete 50 Ω front end, RTCM3 corrections from the host, and no radio on the module.",
   year: "2026",
   featured: true,
   tags: ["GNSS", "RTK", "RF", "KiCad", "USB-C"],
@@ -117,5 +118,15 @@ export const rtkGpsModule: Project = {
       label: "github.com/Lucas-Poulos/rtk-gps-module",
       href: "https://github.com/Lucas-Poulos/rtk-gps-module",
     },
+  ],
+  references: [
+    { label: "README", href: "https://github.com/Lucas-Poulos/rtk-gps-module/blob/main/README.md" },
+    { label: "CLAUDE.md", href: "https://github.com/Lucas-Poulos/rtk-gps-module/blob/main/CLAUDE.md" },
+    { label: "Plan", href: "https://github.com/Lucas-Poulos/rtk-gps-module/blob/main/docs/plan.md" },
+    { label: "Impedance", href: "https://github.com/Lucas-Poulos/rtk-gps-module/blob/main/docs/impedance.md" },
+    { label: "Editing notes", href: "https://github.com/Lucas-Poulos/rtk-gps-module/blob/main/docs/editing.md" },
+    { label: "BOM", href: "https://github.com/Lucas-Poulos/rtk-gps-module/blob/main/manufacturing/BOM.md" },
+    { label: "Board", href: "https://github.com/Lucas-Poulos/rtk-gps-module/blob/main/design/rtk-gps-module.kicad_pcb" },
+    { label: "Makefile", href: "https://github.com/Lucas-Poulos/rtk-gps-module/blob/main/Makefile" },
   ],
 };

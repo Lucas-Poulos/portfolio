@@ -13,7 +13,7 @@
   --surface: #fbfaf7;
   --foreground: #17181a;
   --muted: #5c5f63;
-  --muted-2: #86888c;
+  --muted-2: #4e5156;
   --border: #dedad0;
   --border-strong: #c7c2b5;
   --accent: #a8471f;
@@ -81,6 +81,13 @@ body {
     linear-gradient(to bottom, color-mix(in srgb, var(--color-foreground) 5%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, black, black 60%, transparent 100%);
+}
+
+/* Keyboard focus. Button components set their own ring; this covers nav links and icon buttons. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent-ink);
+  outline-offset: 3px;
 }
 
 /* Reusable underline-on-hover link treatment for inline text links. */
