@@ -136,9 +136,8 @@ image), you still can — set the `src` field on any image object in
 shape. `images.json`, when present, takes precedence for the hero image and
 fully replaces the gallery array.
 
-The homepage About preview still has a portrait placeholder in
-`components/home/AboutPreview.tsx`. Replace it with a `next/image` `<Image>`
-once a photo is in `public/images/`.
+The portrait is `public/headshot.jpg` (and a 640px-wide `public/headshot-640.jpg`
+used on the page). Both About surfaces render it through `components/ui/Portrait.tsx`.
 
 ## Things to configure before you deploy
 
@@ -151,7 +150,7 @@ without them, but you should fill them in:
 | Production URL | `content/site.ts` → `site.url` is `https://lucas-poulos.github.io/portfolio` (sitemap and OpenGraph). Change it only if the site moves |
 | Resume PDF | Add the file at `public/resume.pdf` (the Resume button already links to `/resume.pdf`) |
 | Experience detail | `content/experience.ts` — titles and dates are filled. Search `TODO (Luca)` for the co-op work, Forge, and Generate dates |
-| Portrait photo | Homepage About preview still uses a labeled placeholder |
+| Portrait | `public/headshot.jpg`, shown on About |
 | Favicon | `app/icon.svg` is an LP mark. `public/og.png` is the Open Graph image |
 | Project photos and open TODOs | Case studies in `content/projects/` are written from the public repos linked on each page. Search those files for `TODO (Luca)` — measured results, a few photos, and a couple of role lines are still open. Candle Maker is the only project whose README contained images |
 

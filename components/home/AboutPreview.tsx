@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
+import { Portrait } from "@/components/ui/Portrait";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 
@@ -25,11 +25,7 @@ export function AboutPreview() {
           </Link>
         </FadeIn>
         <FadeIn delay={100}>
-          <PlaceholderImage
-            kind="photo"
-            label="TODO (Luca): a portrait. None is in the repository."
-            aspect="4/3"
-          />
+          <Portrait />
         </FadeIn>
       </div>
     </Section>

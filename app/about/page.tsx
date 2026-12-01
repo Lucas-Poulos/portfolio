@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Skills } from "@/components/home/Skills";
+import { Portrait } from "@/components/ui/Portrait";
 import { site } from "@/content/site";
 import { getAllProjects } from "@/lib/projects";
 
@@ -45,13 +46,14 @@ export default function AboutPage() {
               .
             </p>
             <p className="mt-5 border-l-2 border-accent bg-surface px-4 py-3 text-sm leading-relaxed text-foreground">
-              TODO (Luca): a portrait, a LinkedIn URL, and a resume PDF. The
-              header still points at a placeholder LinkedIn profile and at
-              /resume.pdf, which is not in the repository.
+              TODO (Luca): a LinkedIn URL and a resume PDF. The header still
+              points at a placeholder LinkedIn profile and at /resume.pdf,
+              which is not in the repository.
             </p>
           </FadeIn>
 
           <FadeIn delay={80}>
+            <Portrait priority className="mb-6" sizes="(min-width: 1024px) 18rem, 80vw" />
             <dl className="border border-border bg-surface">
               <div className="border-b border-border px-5 py-4">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
