@@ -16,7 +16,7 @@ export const site = {
   tagline:
     "Electrical Engineer focused on embedded systems, PCB design, RF, and power electronics.",
   description:
-    "Portfolio of Luca Poulos, an Electrical Engineering student focused on embedded systems, PCB design, power electronics, RF design, high-speed digital hardware, and electromechanical systems.",
+    "Luca Poulos, electrical engineering student at Northeastern University (expected May 2027). Public work in power electronics, RF, GNSS, UWB, and embedded firmware.",
   location: "Boston, MA",
   email: "poulos.l@northeastern.edu",
 

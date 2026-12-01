@@ -13,6 +13,7 @@ export const dshotEsc100a: Project = {
   slug: "dshot-esc-100a",
   description:
     "A 12 V, 100 A three-phase all-N-channel drone ESC: DRV8323R gate driver, twelve TPHR8504PL MOSFETs, and an STM32G071CBT6 running AM32 for DShot.",
+  goal: "A single-motor 3S brushless ESC specified at 100 A continuous and 150 A for 10 s, speaking DShot through AM32, with an all-N-channel bridge whose high side is driven above the battery.",
   year: "2026",
   featured: true,
   tags: ["Motor drive", "DShot", "STM32", "KiCad", "Power"],
@@ -118,5 +119,19 @@ export const dshotEsc100a: Project = {
       label: "github.com/Lucas-Poulos/dshot-esc-100a",
       href: "https://github.com/Lucas-Poulos/dshot-esc-100a",
     },
+  ],
+  references: [
+    { label: "README", href: "https://github.com/Lucas-Poulos/dshot-esc-100a/blob/main/README.md" },
+    { label: "Architecture", href: "https://github.com/Lucas-Poulos/dshot-esc-100a/blob/main/docs/architecture.md" },
+    { label: "Shoot-through", href: "https://github.com/Lucas-Poulos/dshot-esc-100a/blob/main/docs/shoot-through.md" },
+    { label: "Gate driver", href: "https://github.com/Lucas-Poulos/dshot-esc-100a/blob/main/docs/gate-driver-config.md" },
+    { label: "Layout", href: "https://github.com/Lucas-Poulos/dshot-esc-100a/blob/main/docs/layout.md" },
+    { label: "Power budget", href: "https://github.com/Lucas-Poulos/dshot-esc-100a/blob/main/docs/power-budget.md" },
+    { label: "BOM", href: "https://github.com/Lucas-Poulos/dshot-esc-100a/blob/main/manufacturing/BOM.md" },
+    { label: "Issue log", href: "https://github.com/Lucas-Poulos/dshot-esc-100a/blob/main/manufacturing/dshot-esc-100a/ISSUES.md" },
+    { label: "calc_power.py", href: "https://github.com/Lucas-Poulos/dshot-esc-100a/blob/main/scripts/calc_power.py" },
+    { label: "Firmware notes", href: "https://github.com/Lucas-Poulos/dshot-esc-100a/blob/main/firmware/README.md" },
+    { label: "AM32 target header", href: "https://github.com/Lucas-Poulos/dshot-esc-100a/blob/main/firmware/am32_target.h" },
+    { label: "DRV8323 SPI init", href: "https://github.com/Lucas-Poulos/dshot-esc-100a/blob/main/firmware/drv8323.c" },
   ],
 };

@@ -13,6 +13,7 @@ export const redLightPanel: Project = {
   slug: "red-light-panel",
   description:
     "A battery-powered 660 nm red-light panel: 64 Luminus SST-10-DR LEDs, USB-C PD charging, and an STM32G031, drawn as a KiCad 10 schematic.",
+  goal: "A battery-powered 660 nm panel: 64 Luminus SST-10-DR LEDs in two channels, charged from USB-C PD, with the schematic generated rather than drawn by hand.",
   year: "2026",
   featured: true,
   tags: ["LED driver", "USB-C PD", "Battery", "STM32", "KiCad"],
@@ -115,5 +116,15 @@ export const redLightPanel: Project = {
       label: "github.com/Lucas-Poulos/red-light-panel",
       href: "https://github.com/Lucas-Poulos/red-light-panel",
     },
+  ],
+  references: [
+    { label: "README", href: "https://github.com/Lucas-Poulos/red-light-panel/blob/main/README.md" },
+    { label: "Design notes", href: "https://github.com/Lucas-Poulos/red-light-panel/blob/main/docs/design_notes.md" },
+    { label: "Block diagram notes", href: "https://github.com/Lucas-Poulos/red-light-panel/blob/main/docs/block_diagram.md" },
+    { label: "Power budget", href: "https://github.com/Lucas-Poulos/red-light-panel/blob/main/docs/power_budget.md" },
+    { label: "Fab rules", href: "https://github.com/Lucas-Poulos/red-light-panel/blob/main/docs/pcb_fabrication_rules.md" },
+    { label: "BOM", href: "https://github.com/Lucas-Poulos/red-light-panel/blob/main/bom/red-light-panel-bom.csv" },
+    { label: "Changelog", href: "https://github.com/Lucas-Poulos/red-light-panel/blob/main/CHANGELOG.md" },
+    { label: "Sheet generator", href: "https://github.com/Lucas-Poulos/red-light-panel/blob/main/tools/kicad_gen/builder.py" },
   ],
 };

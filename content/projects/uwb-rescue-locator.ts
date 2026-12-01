@@ -14,6 +14,7 @@ export const uwbRescueLocator: Project = {
   slug: "uwb-rescue-locator",
   description:
     "A two-board UWB positioning system: a DWM3001C wristband tag and a four-anchor DW3210 bay station that reports the tag over Bluetooth LE.",
+  goal: "Find a wristband tag from a four-anchor bay station, to a stated target of 10–30 cm at about 10 m on Channel 5, and report the fix over Bluetooth LE to a laptop.",
   year: "2026",
   featured: true,
   tags: ["UWB", "nRF52", "KiCad", "Positioning", "BLE"],
@@ -127,5 +128,16 @@ export const uwbRescueLocator: Project = {
       label: "github.com/Lucas-Poulos/uwb-rescue-locator",
       href: "https://github.com/Lucas-Poulos/uwb-rescue-locator",
     },
+  ],
+  references: [
+    { label: "README", href: "https://github.com/Lucas-Poulos/uwb-rescue-locator/blob/main/README.md" },
+    { label: "System overview", href: "https://github.com/Lucas-Poulos/uwb-rescue-locator/blob/main/docs/system-overview.md" },
+    { label: "Positioning", href: "https://github.com/Lucas-Poulos/uwb-rescue-locator/blob/main/docs/positioning.md" },
+    { label: "Decisions", href: "https://github.com/Lucas-Poulos/uwb-rescue-locator/blob/main/docs/decisions.md" },
+    { label: "BOM cost", href: "https://github.com/Lucas-Poulos/uwb-rescue-locator/blob/main/docs/bom-cost.md" },
+    { label: "Firmware notes", href: "https://github.com/Lucas-Poulos/uwb-rescue-locator/blob/main/firmware/README.md" },
+    { label: "Wristband project", href: "https://github.com/Lucas-Poulos/uwb-rescue-locator/blob/main/wristband/wristband.kicad_pro" },
+    { label: "Bay station project", href: "https://github.com/Lucas-Poulos/uwb-rescue-locator/blob/main/bay-station/bay-station.kicad_pro" },
+    { label: "Open issue #2", href: "https://github.com/Lucas-Poulos/uwb-rescue-locator/issues/2" },
   ],
 };

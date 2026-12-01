@@ -1,61 +1,86 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
-import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { Skills } from "@/components/home/Skills";
 import { site } from "@/content/site";
+import { getAllProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Luca Poulos is an Electrical Engineering student at Northeastern University focused on embedded hardware, PCB design, RF, power electronics, and electromechanical systems.",
+    "Luca Poulos, B.S. Electrical Engineering at Northeastern University, expected graduation May 2027. Co-op at GreenSight, project lead in Generate, member of Forge.",
 };
 
-const focusAreas = [
-  "Embedded Systems",
-  "PCB Design",
-  "Power Electronics",
-  "RF Design",
-  "High-Speed Digital Hardware",
-  "Firmware / Hardware Integration",
-  "Electromechanical Systems",
-];
-
 export default function AboutPage() {
+  const projects = getAllProjects();
+
   return (
     <>
-      <PageHeader eyebrow="About" title="About Me" />
+      <PageHeader
+        eyebrow="About"
+        title="About"
+        description="The biography below is limited to what was supplied for this page and to the public repositories linked from the projects."
+      />
 
       <Section border={false}>
-        <div className="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
           <FadeIn>
-            <p className="text-lg text-foreground/80">
-              I&rsquo;m an Electrical Engineering student at Northeastern
-              University interested in embedded hardware, PCB design, RF,
-              power electronics, and electromechanical systems. I
-              particularly enjoy projects where hardware architecture, PCB
-              design, firmware, and physical testing intersect.
+            <p className="text-lg leading-relaxed text-foreground/85">
+              Luca Poulos is an electrical engineering student at Northeastern
+              University in Boston. Expected graduation is May 2027. GPA is 3.3.
             </p>
-            <p className="mt-5 text-base text-muted">
-              My work tends to start at the system level — figuring out how a
-              board&rsquo;s interfaces, power budget, and mechanical constraints
-              fit together — before moving into schematic capture, layout,
-              and finally the bench, where a design either holds up under
-              real measurement or it doesn&rsquo;t. I like staying close to
-              that full loop rather than handing a design off after
-              schematics.
+            <p className="mt-5 text-base leading-relaxed text-muted">
+              He is an electrical engineering co-op at GreenSight in Boston,
+              from July 2026 to the present. He is project lead in Generate at
+              Northeastern. In Fall 2026 he is a member of the Forge Silicon
+              Design Team, Northeastern&rsquo;s analog integrated-circuit club.
             </p>
-            <p className="mt-5 text-base text-muted">
-              Based in {site.location}. Reach me at{" "}
+            <p className="mt-5 text-base leading-relaxed text-muted">
+              Based in {site.location}. Email{" "}
               <a href={`mailto:${site.email}`} className="link-underline text-foreground">
                 {site.email}
               </a>
               .
             </p>
+            <p className="mt-5 border-l-2 border-accent bg-surface px-4 py-3 text-sm leading-relaxed text-foreground">
+              TODO (Luca): a portrait, a LinkedIn URL, and a resume PDF. The
+              header still points at a placeholder LinkedIn profile and at
+              /resume.pdf, which is not in the repository.
+            </p>
           </FadeIn>
 
-          <FadeIn delay={100}>
-            <PlaceholderImage kind="photo" label="Portrait photo" aspect="4/3" />
+          <FadeIn delay={80}>
+            <dl className="border border-border bg-surface">
+              <div className="border-b border-border px-5 py-4">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                  Education
+                </dt>
+                <dd className="mt-2 text-base font-medium text-foreground">
+                  Northeastern University
+                </dd>
+                <dd className="mt-1 text-sm text-muted">Boston, MA</dd>
+              </div>
+              <div className="border-b border-border px-5 py-4">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                  Degree
+                </dt>
+                <dd className="mt-2 text-sm text-foreground">B.S. Electrical Engineering</dd>
+              </div>
+              <div className="grid grid-cols-2">
+                <div className="border-r border-border px-5 py-4">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                    Graduation
+                  </dt>
+                  <dd className="mt-2 text-sm text-foreground">May 2027</dd>
+                </div>
+                <div className="px-5 py-4">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">GPA</dt>
+                  <dd className="mt-2 text-sm text-foreground">3.3</dd>
+                </div>
+              </div>
+            </dl>
           </FadeIn>
         </div>
       </Section>
@@ -63,37 +88,38 @@ export default function AboutPage() {
       <Section>
         <FadeIn>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
-            Focus Areas
+            Public projects
           </p>
-          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {focusAreas.map((area) => (
-              <li
-                key={area}
-                className="flex items-center gap-3 border border-border px-4 py-3 text-sm text-foreground"
-              >
-                <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />
-                {area}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+            These are the repositories the case studies are written from. Each
+            page says what that repository actually contains, including what
+            has not been built or measured.
+          </p>
         </FadeIn>
+        <ul className="mt-8 divide-y divide-border border-y border-border">
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <Link
+                href={`/projects/${project.slug}`}
+                className="group grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:items-baseline sm:gap-8"
+              >
+                <span className="font-mono text-xs text-muted">{project.year}</span>
+                <span>
+                  <span className="text-base font-medium text-foreground group-hover:text-accent">
+                    {project.title}
+                  </span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted">
+                    {project.goal}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section>
-        <FadeIn>
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
-            Education
-          </p>
-          <div className="mt-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-4">
-            <h3 className="text-lg font-medium text-foreground">
-              Northeastern University
-            </h3>
-            <span className="font-mono text-sm text-muted">[Expected graduation year]</span>
-          </div>
-          <p className="mt-3 text-base text-muted">
-            B.S. in Electrical Engineering.
-          </p>
-        </FadeIn>
+        <Skills index="02" embedded />
       </Section>
     </>
   );

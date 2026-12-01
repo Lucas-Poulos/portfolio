@@ -72,6 +72,12 @@ export default async function ProjectPage({
               {project.title}
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-muted">{project.description}</p>
+            <p className="mt-5 max-w-2xl border-l-2 border-foreground pl-4 text-base leading-relaxed text-foreground">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                Design goal
+              </span>
+              <span className="mt-2 block">{project.goal}</span>
+            </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
               {project.tags.map((tag) => (
@@ -112,6 +118,41 @@ export default async function ProjectPage({
             <p className="mt-3 text-sm text-muted">{project.hero.caption}</p>
           )}
         </FadeIn>
+
+        <div className="mt-12 grid gap-10 border-t border-border pt-10 lg:grid-cols-2">
+          <div>
+            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
+              Specifications
+            </h2>
+            <div className="mt-4">
+              <ProjectSpecs specs={project.specs} columns={false} />
+            </div>
+          </div>
+          <div>
+            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
+              Files in the repository
+            </h2>
+            {project.references && project.references.length > 0 ? (
+              <ul className="mt-4 divide-y divide-border border-y border-border">
+                {project.references.map((ref) => (
+                  <li key={ref.href}>
+                    <a
+                      href={ref.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="flex items-baseline justify-between gap-4 py-2.5 text-sm text-foreground hover:text-accent"
+                    >
+                      <span>{ref.label}</span>
+                      <span className="shrink-0 font-mono text-[11px] text-muted">source</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-4 text-sm text-muted">No file links recorded.</p>
+            )}
+          </div>
+        </div>
 
         <div>
           <ProjectSection index="01" title="Overview" paragraphs={content.overview} />
@@ -157,17 +198,14 @@ export default async function ProjectPage({
             title="What I Would Change in Revision 2"
             paragraphs={content.revision2}
           />
-          <ProjectSection index="12" title="Technical Specifications">
-            <ProjectSpecs specs={project.specs} />
-          </ProjectSection>
-          <ProjectSection index="13" title="Tools Used">
+          <ProjectSection index="12" title="Tools Used">
             <div className="flex flex-wrap gap-2">
               {project.tools.map((tool) => (
                 <Tag key={tool}>{tool}</Tag>
               ))}
             </div>
           </ProjectSection>
-          <ProjectSection index="14" title="Gallery">
+          <ProjectSection index="13" title="Gallery">
             <ProjectGallery items={project.gallery} />
           </ProjectSection>
         </div>

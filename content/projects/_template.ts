@@ -17,6 +17,7 @@ export const templateProject: Project = {
   title: "Project Title",
   slug: "project-slug",
   description: "One-sentence description shown on cards and in search results.",
+  goal: "The design goal, in one or two sentences, using only what the source says.",
   year: "2025",
   featured: false,
   tags: ["Tag One", "Tag Two", "KiCad"],
@@ -47,4 +48,5 @@ export const templateProject: Project = {
   specs: [{ label: "Spec label", value: "Spec value" }],
   gallery: [{ kind: "pcb-render", label: "Image label", aspect: "4/3" }],
   links: [{ label: "github.com/you/project", href: "https://github.com/you/project" }],
+  references: [{ label: "README", href: "https://github.com/you/project/blob/main/README.md" }],
 };

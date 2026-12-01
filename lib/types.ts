@@ -101,6 +101,8 @@ export interface Project {
   slug: string;
   /** One-sentence summary used on cards and in <meta description>. */
   description: string;
+  /** Design goal, in the project's own terms. Shown above the long sections. */
+  goal: string;
   year: string;
   featured: boolean;
   tags: string[];
@@ -113,14 +115,18 @@ export interface Project {
   gallery: ProjectImage[];
   /** Public source repositories. Shown under the role line on the case-study page. */
   links?: ProjectLink[];
+  /** Files inside those repositories. Paths are verified against the trees. */
+  references?: ProjectLink[];
 }
 
 export interface ExperienceEntry {
   organization: string;
   role: string;
-  start: string;
-  end: string;
+  /** Display string, e.g. "July 2026 — present". Not parsed. */
+  when: string;
   location: string;
+  /** Work versus a student team. Shown as a small label, not a ranking. */
+  kind: "Work" | "Involvement";
   summary: string;
   highlights: string[];
 }

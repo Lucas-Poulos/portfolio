@@ -1,57 +1,45 @@
 import type { ExperienceEntry } from "@/lib/types";
 
 /**
- * Placeholder experience entries.
- *
- * The organizations, roles, and section headings below are real; the dates
- * and bullet copy are generic placeholders emphasizing technical ownership.
- * Replace `start` / `end` and the `highlights` bullets with your actual
- * dates and accomplishments before deploying.
+ * Only the facts supplied for this page. Dates, titles, and the club
+ * description are those facts. Anything the source did not say is a
+ * TODO (Luca), not a guessed responsibility.
  */
 export const experience: ExperienceEntry[] = [
   {
     organization: "GreenSight",
     role: "Electrical Engineering Co-op",
-    start: "[Start Date]",
-    end: "[End Date]",
-    location: "Bedford, MA",
-    summary:
-      "Supported electrical design and hardware validation for autonomous aviation and environmental sensing systems.",
-    highlights: [
-      "Owned schematic review, bring-up, and functional test of sensor and payload electronics on the bench.",
-      "Built test fixtures and scripted data-collection routines to characterize board-level performance ahead of flight test.",
-      "Debugged hardware/firmware integration issues on custom boards using an oscilloscope, logic analyzer, and JTAG debugger.",
-      "Documented electrical test procedures and failure findings for use by the wider engineering team.",
-    ],
-  },
-  {
-    organization: "SharkNinja",
-    role: "Product Testing Engineering Co-op",
-    start: "[Start Date]",
-    end: "[End Date]",
-    location: "Needham, MA",
-    summary:
-      "Executed and instrumented reliability, performance, and functional test programs for consumer electromechanical products.",
-    highlights: [
-      "Designed and instrumented test fixtures to capture electrical, thermal, and mechanical performance data on production hardware.",
-      "Ran structured test plans across product lifecycle stages and reported root-cause analysis on functional failures.",
-      "Automated repetitive test sequences to increase sample throughput and improve measurement repeatability.",
-      "Worked directly with electrical and mechanical engineering teams to close out design-validation findings before launch.",
-    ],
-  },
-  {
-    organization: "Generate Product Development Studio",
-    role: "Project Lead / Hardware Leadership",
-    start: "[Start Date]",
-    end: "[End Date]",
+    when: "July 2026 — present",
     location: "Boston, MA",
+    kind: "Work",
     summary:
-      "Led hardware development for a student-built electromechanical product from concept through working prototype.",
+      "Electrical engineering co-op at GreenSight in Boston, started July 2026 and still underway.",
     highlights: [
-      "Owned system architecture, schematic capture, and PCB layout for the product's custom electronics.",
-      "Directed a small cross-functional team across electrical, firmware, and mechanical workstreams.",
-      "Drove design decisions balancing power budget, manufacturability, and mechanical packaging constraints.",
-      "Presented technical progress and design trade-offs to studio leadership and outside advisors.",
+      "TODO (Luca): the boards, tests, or tools this co-op covers. None of that is in the notes this site was written from.",
+    ],
+  },
+  {
+    organization: "Forge Silicon Design Team",
+    role: "Member",
+    when: "Fall 2026",
+    location: "Northeastern University, Boston",
+    kind: "Involvement",
+    summary:
+      "Member of Northeastern's analog integrated-circuit club for Fall 2026.",
+    highlights: [
+      "TODO (Luca): a block you designed, a tapeout, or the part of the team you sit on.",
+    ],
+  },
+  {
+    organization: "Generate",
+    role: "Project lead",
+    when: "TODO (Luca): dates",
+    location: "Northeastern University, Boston",
+    kind: "Involvement",
+    summary:
+      "Project lead in Generate at Northeastern. The public GenerateNU repository tied to that group is Sageware. The title is not a list of results.",
+    highlights: [
+      "TODO (Luca): when the lead role started, and what it covered beyond the commits in GenerateNU/sageware.",
     ],
   },
 ];

@@ -16,6 +16,7 @@ export const sageware: Project = {
   slug: "sageware",
   description:
     "GenerateNU Zephyr firmware for four stepper axes (laminate, mold, cut, dispense), plus an earlier PlatformIO tree on a NUCLEO-H753ZI.",
+  goal: "Firmware for four named motions — laminate, mold, cut, and dispense. The Zephyr tree is the later one. What the machine is for is not written in either repository.",
   year: "2025",
   featured: false,
   tags: ["Zephyr", "Stepper", "ESP32", "STM32", "GenerateNU"],
@@ -113,5 +114,15 @@ export const sageware: Project = {
       label: "github.com/Lucas-Poulos/SagewareV1",
       href: "https://github.com/Lucas-Poulos/SagewareV1",
     },
+  ],
+  references: [
+    { label: "Zephyr main.c", href: "https://github.com/GenerateNU/sageware/blob/main/app/src/main.c" },
+    { label: "Pin overlay", href: "https://github.com/GenerateNU/sageware/blob/main/app/app.overlay" },
+    { label: "Cutting axis", href: "https://github.com/GenerateNU/sageware/blob/main/app/src/motor_cutting.c" },
+    { label: "plaitpilot board", href: "https://github.com/GenerateNU/sageware/blob/main/app/boards/custom/plaitpilot/plaitpilot_procpu.dts" },
+    { label: "west.yml", href: "https://github.com/GenerateNU/sageware/blob/main/west.yml" },
+    { label: "Nucleo blink", href: "https://github.com/Lucas-Poulos/SagewareV1/blob/main/PlatformioV1/src/main.cpp" },
+    { label: "platformio.ini", href: "https://github.com/Lucas-Poulos/SagewareV1/blob/main/PlatformioV1/platformio.ini" },
+    { label: "Empty motor.h", href: "https://github.com/Lucas-Poulos/SagewareV1/blob/main/PlatformioV1/include/motor.h" },
   ],
 };

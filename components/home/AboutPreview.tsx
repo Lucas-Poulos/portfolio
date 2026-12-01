@@ -10,13 +10,11 @@ export function AboutPreview() {
     <Section id="about">
       <div className="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
         <FadeIn>
-          <SectionHeading index="04" eyebrow="About" title="About Me" />
-          <p className="mt-6 max-w-2xl text-lg text-foreground/80">
-            I&rsquo;m an Electrical Engineering student at Northeastern University
-            interested in embedded hardware, PCB design, RF, power
-            electronics, and electromechanical systems. I particularly enjoy
-            projects where hardware architecture, PCB design, firmware, and
-            physical testing intersect.
+          <SectionHeading index="05" eyebrow="About" title="About" />
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/85">
+            B.S. Electrical Engineering at Northeastern University in Boston.
+            Expected graduation May 2027. GPA 3.3. Co-op at GreenSight, project
+            lead in Generate, and a member of the Forge Silicon Design Team.
           </p>
           <Link
             href="/about"
@@ -27,7 +25,11 @@ export function AboutPreview() {
           </Link>
         </FadeIn>
         <FadeIn delay={100}>
-          <PlaceholderImage kind="photo" label="Portrait photo" aspect="4/3" />
+          <PlaceholderImage
+            kind="photo"
+            label="TODO (Luca): a portrait. None is in the repository."
+            aspect="4/3"
+          />
         </FadeIn>
       </div>
     </Section>

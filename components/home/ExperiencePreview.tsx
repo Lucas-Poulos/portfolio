@@ -7,7 +7,12 @@ export function ExperiencePreview() {
   return (
     <Section id="experience">
       <FadeIn>
-        <SectionHeading index="03" eyebrow="Experience" title="Where I've Worked" />
+        <SectionHeading
+          index="04"
+          eyebrow="Experience"
+          title="Work and involvement"
+          description="Co-op, Generate, and Forge. Titles and dates only — the open lines are still blank on purpose."
+        />
       </FadeIn>
       <ExperienceTimeline />
     </Section>

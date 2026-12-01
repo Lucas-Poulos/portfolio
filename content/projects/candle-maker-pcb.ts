@@ -15,6 +15,7 @@ export const candleMakerPcb: Project = {
   slug: "candle-maker-pcb",
   description:
     "A Spring 2025 Altium board, Candle Maker S25 Rev 1.0.0, with a 24 V power stage, an ESP32-WROOM-32, and motor-driver circuitry.",
+  goal: "Rev 1.0.0 of a team board: a 24 V input, two bucks, an ESP32-WROOM-32, and motor-driver circuitry. The README calls it a high-current design. The silkscreen credits five people.",
   year: "2025",
   featured: false,
   tags: ["Altium", "Power", "ESP32", "Motor driver"],
@@ -112,5 +113,15 @@ export const candleMakerPcb: Project = {
       label: "github.com/Lucas-Poulos/Candle-Maker-PCB",
       href: "https://github.com/Lucas-Poulos/Candle-Maker-PCB",
     },
+  ],
+  references: [
+    { label: "README", href: "https://github.com/Lucas-Poulos/Candle-Maker-PCB/blob/main/README.md" },
+    { label: "Project", href: "https://github.com/Lucas-Poulos/Candle-Maker-PCB/blob/main/altium-project-files/Sp25-Candle_Maker.PrjPcb" },
+    { label: "PCB", href: "https://github.com/Lucas-Poulos/Candle-Maker-PCB/blob/main/altium-project-files/Candle_Main_PCB.PcbDoc" },
+    { label: "Power sheet", href: "https://github.com/Lucas-Poulos/Candle-Maker-PCB/blob/main/altium-project-files/POWER_SHEET.SchDoc" },
+    { label: "MCU sheet", href: "https://github.com/Lucas-Poulos/Candle-Maker-PCB/blob/main/altium-project-files/MCU.SchDoc" },
+    { label: "Motors sheet", href: "https://github.com/Lucas-Poulos/Candle-Maker-PCB/blob/main/altium-project-files/MOTORS.SchDoc" },
+    { label: "Heating sheet", href: "https://github.com/Lucas-Poulos/Candle-Maker-PCB/blob/main/altium-project-files/HEATING.SchDoc" },
+    { label: "Cover page", href: "https://github.com/Lucas-Poulos/Candle-Maker-PCB/blob/main/altium-project-files/CoverPage.SchDoc" },
   ],
 };

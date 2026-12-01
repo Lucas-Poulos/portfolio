@@ -6,7 +6,7 @@ import { ExperienceTimeline } from "@/components/experience/ExperienceTimeline";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Co-op and project leadership experience in electrical engineering, hardware testing, and product development.",
+    "Electrical engineering co-op at GreenSight (July 2026–present), project lead in Generate at Northeastern, and member of the Forge Silicon Design Team.",
 };
 
 export default function ExperiencePage() {
@@ -14,8 +14,8 @@ export default function ExperiencePage() {
     <>
       <PageHeader
         eyebrow="Experience"
-        title="Where I've Worked"
-        description="Co-ops and project leadership roles focused on hands-on electrical engineering and technical ownership."
+        title="Work and involvement"
+        description="Three entries, and only the facts that were supplied: title, place, and dates. Open lines are marked for Luca rather than filled in."
       />
       <Section border={false}>
         <ExperienceTimeline />
